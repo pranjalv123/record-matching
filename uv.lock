@@ -531,7 +531,7 @@ wheels = [
 [[package]]
 name = "linktransformer"
 version = "0.1.17"
-source = { git = "https://github.com/dell-research-harvard/linktransformer#a5941f0819823d285bc1a37e98e7b8eab9727993" }
+source = { git = "https://github.com/pranjalv123/linktransformer?rev=fd144165a05a3dfa3b9b8be6aa412df0c231145b#fd144165a05a3dfa3b9b8be6aa412df0c231145b" }
 dependencies = [
     { name = "accelerate" },
     { name = "datasets" },
@@ -1236,7 +1236,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "linktransformer", git = "https://github.com/dell-research-harvard/linktransformer" },
+    { name = "linktransformer", git = "https://github.com/pranjalv123/linktransformer?rev=fd144165a05a3dfa3b9b8be6aa412df0c231145b#fd144165a05a3dfa3b9b8be6aa412df0c231145b" },
     { name = "pandas-stubs", specifier = "==2.3.0.250703" },
     { name = "sentence-transformers", specifier = ">=2.3.1" },
 ]

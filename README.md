@@ -12,7 +12,21 @@ uv run matching.py
 On my machine (M1 Macbook Pro) this takes about 10 minutes to run, your mileage may vary. It might also be possible to
 speed this up, probably significant overhead in each call to the transformer.
 
-This will create CSV files in the `mappings` directory that contain the matches between FRAC and NCES data. These files
+If you have an OpenAI API key, you can specify it in the `OPENAI_API_KEY` environment variable, and use
+
+```bash
+uv run matching.py --openai_model=gpt-4.1-nano-2025-04-14
+```
+
+This takes a while (particularly on the california dataset) but might provide better results? If you did the batching
+thing
+I describe in "improvements" below, you could probably do this in a single API call and it would be a lot faster. Or you
+could probably do an asyncio thing.
+
+Running on Alabama + Alaska + Arizona + Arkansas + California cost less than 10 cents in API tokens using the gpt-4.1-nano model.
+
+
+This will create CSV files in the `mappings` or `mappings_openai` directory that contain the matches between FRAC and NCES data. These files
 are checked in to git so you shouldn't actually need to run the script.
 
 - `mappings/district` contains mappings between district names
@@ -26,3 +40,13 @@ In each dataset, the `score` column denotes the cosine similarity between the em
 You can't interpret this score as a probability and it doesn't have a particular statistical meaning as far as i know,
 but generally higher scores indicate better matches.
 
+# Improvements
+
+It would be good to have a way to validate the quality of the matches.
+I think the best way to do this is to ask an LLM "are these two entities the same?", probably using the OpenAI API with
+structured output. Or use the Anthropic API so we get opinions from two models.
+
+Computing the results by district is quite slow, it would be better if we computed the embeddings for the whole
+dataframe in one API call and then did the matching by district. You would want to look at how LinkTransformer
+implements "merge" and either modify the existing code to take existing embeddings, or call the "second half" of `merge`
+yourself.

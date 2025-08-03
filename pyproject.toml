@@ -5,7 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = "==3.12"
 dependencies = [
-    "linktransformer@git+https://github.com/dell-research-harvard/linktransformer",
+    "linktransformer@git+https://github.com/pranjalv123/linktransformer@fd144165a05a3dfa3b9b8be6aa412df0c231145b",
     "pandas-stubs==2.3.0.250703",
     "sentence-transformers>=2.3.1",
 ]
